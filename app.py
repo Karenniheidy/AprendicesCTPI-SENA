@@ -32,3 +32,8 @@ def parsear_ficha(valor_ficha):
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000, debug=True)
+    
+@app.route("/api/cantidadAprendices", methods=["GET"])
+def cantidad_aprendices():
+    total = aprendices.count_documents({})
+    return jsonify({"CantidadAprendices": total})
