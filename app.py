@@ -1,0 +1,34 @@
+import os
+import unicodedata
+from flask import Flask, jsonify
+from pymongo import MongoClient
+from dotenv import load_dotenv
+
+load_dotenv()
+
+app = Flask(__name__)
+
+MONGO_URI = os.getenv("MONGO_URI")
+MONGO_DB = os.getenv("MONGO_DB", "CURSOS_CTPI_2026-KAREN")
+MONGO_COLLECTION = os.getenv("MONGO_COLLECTION", "APRENDICES_PASTAS")
+
+if not MONGO_URI:
+    raise ValueError("Falta MONGO_URI en el archivo .env")
+
+cliente = MongoClient(MONGO_URI)
+db = cliente[MONGO_DB]
+aprendices = db[MONGO_COLLECTION]
+
+
+def quitar_tildes(texto):
+    texto_nfd = unicodedata.normalize("NFD", str(texto))
+    return "".join(c for c in texto_nfd if unicodedata.category(c) != "Mn").strip().upper()
+
+
+def parsear_ficha(valor_ficha):
+    texto = str(valor_ficha).strip()
+    return int(texto) if texto.isdigit() else texto
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8000, debug=True)
