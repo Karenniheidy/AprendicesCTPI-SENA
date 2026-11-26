@@ -169,3 +169,38 @@ def cantidad_certificados_power_bi():
         "Estado_Aprendiz": "Certificado",
         "CantidadAprendices": cantidad
     })
+    
+@app.route("/api/porEstado/<ficha>/<estado>", methods=["GET"])
+def aprendices_por_estado(ficha, estado):
+    codigo_ficha = parsear_ficha(ficha)
+    clave_estado = quitar_tildes(estado)
+
+    equivalencias_estado = {
+        "FORMACION": "Formacion",
+        "POR CERTIFICAR": "Por certificar",
+        "CERTIFICADO": "Certificado",
+        "RETIRO VOLUNTARIO": "Retiro voluntario",
+        "TRASLADO": "Traslado",
+        "APLAZADO": "Aplazado",
+        "CANCELADO": "Cancelado"
+    }
+    estado_en_bd = equivalencias_estado.get(clave_estado, estado.strip())
+
+    filtro = {
+        "FICHA": codigo_ficha,
+        "ESTADO_APRENDIZ": estado_en_bd
+    }
+    proyeccion = {
+        "_id": 0,
+        "FICHA": 1,
+        "PROGRAMA": 1,
+        "NOMBRE": 1,
+        "PRIMER_APELLIDO": 1,
+        "SEGUNDO_APELLIDO": 1
+    }
+    lista_estado = list(aprendices.find(filtro, proyeccion))
+    return jsonify({
+        "Aprendices": lista_estado,
+        "Estado de los Aprendices": estado.strip(),
+        "Ficha": str(ficha)
+    })
