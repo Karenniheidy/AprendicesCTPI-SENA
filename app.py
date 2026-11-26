@@ -204,3 +204,19 @@ def aprendices_por_estado(ficha, estado):
         "Estado de los Aprendices": estado.strip(),
         "Ficha": str(ficha)
     })
+    
+@app.route("/api/programasComplementariaVirtual", methods=["GET"])
+def programas_complementaria_virtual():
+    programas = aprendices.distinct(
+        "PROGRAMA",
+        {"NIVEL_DE_FORMACION": "COMPLEMENTARIA VIRTUAL"}
+    )
+    programas_ordenados = sorted([p for p in programas if p])
+    return jsonify({
+        "nivel de formación": "COMPLEMENTARIA VIRTUAL",
+        "programas": programas_ordenados
+    })
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8000, debug=True)
