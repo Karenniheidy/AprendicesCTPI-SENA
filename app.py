@@ -37,3 +37,12 @@ if __name__ == "__main__":
 def cantidad_aprendices():
     total = aprendices.count_documents({})
     return jsonify({"CantidadAprendices": total})
+
+@app.route("/api/cantidadAprendices/<nivel>", methods=["GET"])
+def cantidad_por_nivel(nivel):
+    nivel_formacion = nivel.strip().upper()
+    total = aprendices.count_documents({"NIVEL_DE_FORMACION": nivel_formacion})
+    return jsonify({
+        "CantidadAprendices": total,
+        "Nivel de formación": nivel_formacion
+    })
