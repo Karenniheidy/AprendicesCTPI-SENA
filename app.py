@@ -109,3 +109,33 @@ def aprendices_por_certificar(ficha, cantidad):
             "SEGUNDO_APELLIDO": item.get("SEGUNDO_APELLIDO")
         })
     return jsonify({"Cantidad de Aprendices por Certificar": lista_aprendices})
+
+@app.route("/api/estadoFichaUnificacion/<programa>", methods=["GET"])
+def ficha_terminada_unificacion(programa):
+    nombre_programa = programa.strip()
+    filtro = {
+        "PROGRAMA": nombre_programa,
+        "ESTADO_FICHA": "Terminada por unificación"
+    }
+    proyeccion = {
+        "_id": 0,
+        "FICHA": 1,
+        "NUMERO_DOCUMENTO": 1,
+        "NOMBRE": 1,
+        "PRIMER_APELLIDO": 1,
+        "SEGUNDO_APELLIDO": 1
+    }
+    resultado = []
+    for doc in aprendices.find(filtro, proyeccion):
+        resultado.append({
+            "FICHA": doc.get("FICHA"),
+            "IDENTIFICACION": doc.get("NUMERO_DOCUMENTO"),
+            "NOMBRE": doc.get("NOMBRE"),
+            "PRIMER_APELLIDO": doc.get("PRIMER_APELLIDO"),
+            "SEGUNDO_APELLIDO": doc.get("SEGUNDO_APELLIDO")
+        })
+    return jsonify({
+        "Programa": nombre_programa,
+        "Estado_Ficha": "Terminada por unificación",
+        "Aprendices": resultado
+    })
