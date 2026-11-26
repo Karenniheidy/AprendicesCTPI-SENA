@@ -156,3 +156,16 @@ def listado_power_bi():
         "Programa": programa_pbi,
         "Aprendices": lista_pbi
     })
+    
+@app.route("/api/programa/powerbi/certificados", methods=["GET"])
+def cantidad_certificados_power_bi():
+    programa_pbi = "VISUALIZACION DE DATOS USANDO POWER BI"
+    cantidad = aprendices.count_documents({
+        "PROGRAMA": programa_pbi,
+        "ESTADO_APRENDIZ": "Certificado"
+    })
+    return jsonify({
+        "Programa": programa_pbi,
+        "Estado_Aprendiz": "Certificado",
+        "CantidadAprendices": cantidad
+    })
