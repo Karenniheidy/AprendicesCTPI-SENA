@@ -28,10 +28,6 @@ def quitar_tildes(texto):
 def parsear_ficha(valor_ficha):
     texto = str(valor_ficha).strip()
     return int(texto) if texto.isdigit() else texto
-
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8000, debug=True)
     
 @app.route("/api/cantidadAprendices", methods=["GET"])
 def cantidad_aprendices():
