@@ -46,3 +46,13 @@ def cantidad_por_nivel(nivel):
         "CantidadAprendices": total,
         "Nivel de formación": nivel_formacion
     })
+    
+@app.route("/api/programas/<nivel>", methods=["GET"])
+def programas_por_nivel(nivel):
+    nivel_formacion = nivel.strip().upper()
+    lista_programas = aprendices.distinct("PROGRAMA", {"NIVEL_DE_FORMACION": nivel_formacion})
+    programas_limpios = sorted([p for p in lista_programas if p])
+    return jsonify({
+        "nivel de formación": nivel_formacion,
+        "programas": programas_limpios
+    })
