@@ -56,3 +56,23 @@ def programas_por_nivel(nivel):
         "nivel de formación": nivel_formacion,
         "programas": programas_limpios
     })
+    
+@app.route("/api/certificados/<programa>", methods=["GET"])
+def aprendices_certificados(programa):
+    nombre_programa = programa.strip()
+    filtro = {
+        "PROGRAMA": nombre_programa,
+        "ESTADO_APRENDIZ": "Certificado"
+    }
+    proyeccion = {
+        "_id": 0,
+        "FICHA": 1,
+        "NOMBRE": 1,
+        "PRIMER_APELLIDO": 1,
+        "SEGUNDO_APELLIDO": 1
+    }
+    registros = list(aprendices.find(filtro, proyeccion))
+    return jsonify({
+        "Aprendices_Certificados": registros,
+        "Programa": nombre_programa
+    })
