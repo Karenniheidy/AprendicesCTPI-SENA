@@ -76,3 +76,36 @@ def aprendices_certificados(programa):
         "Aprendices_Certificados": registros,
         "Programa": nombre_programa
     })
+    
+@app.route("/api/porCertificar/<ficha>/<int:cantidad>", methods=["GET"])
+def aprendices_por_certificar(ficha, cantidad):
+    codigo_ficha = parsear_ficha(ficha)
+    filtro = {
+        "FICHA": codigo_ficha,
+        "ESTADO_APRENDIZ": "Por certificar"
+    }
+    proyeccion = {
+        "_id": 0,
+        "FICHA": 1,
+        "PROGRAMA": 1,
+        "NUMERO_DOCUMENTO": 1,
+        "NOMBRE": 1,
+        "PRIMER_APELLIDO": 1,
+        "SEGUNDO_APELLIDO": 1
+    }
+    cursor = (
+        aprendices.find(filtro, proyeccion)
+        .sort([("PRIMER_APELLIDO", -1), ("SEGUNDO_APELLIDO", -1)])
+        .limit(cantidad)
+    )
+    lista_aprendices = []
+    for item in cursor:
+        lista_aprendices.append({
+            "FICHA": item.get("FICHA"),
+            "PROGRAMA": item.get("PROGRAMA"),
+            "IDENTIFICACION": item.get("NUMERO_DOCUMENTO"),
+            "NOMBRE": item.get("NOMBRE"),
+            "PRIMER_APELLIDO": item.get("PRIMER_APELLIDO"),
+            "SEGUNDO_APELLIDO": item.get("SEGUNDO_APELLIDO")
+        })
+    return jsonify({"Cantidad de Aprendices por Certificar": lista_aprendices})
